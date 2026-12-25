@@ -1,10 +1,11 @@
 param(
-    [string]$JavaHome = 'G:\java17',
-    [string]$Libraries = 'G:\MC\PCL\.minecraft\libraries',
-    [string]$GtJar = 'G:\MC\PCL\.minecraft\versions\Sky of Grind\mods\gtceu-1.20.1-7.4.1.jar'
+    [string]$JavaHome,
+    [string]$Libraries,
+    [string]$GtJar
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+. .\scripts\paths.ps1
 $deps = @(
     'net\minecraft\client\1.20.1-20230612.114412\client-1.20.1-20230612.114412-srg.jar'
     'net\minecraftforge\mergetool\1.1.5\mergetool-1.1.5-api.jar'
@@ -34,4 +35,20 @@ if ($LASTEXITCODE) { throw 'Compile failed' }
 $outputJar = 'build\libs\SOG-Enhanced-Core-1.20.1-0.0.1.jar'
 & "$JavaHome\bin\jar.exe" cfm $outputJar MANIFEST.MF -C $classes . -C resources . LICENSE
 if ($LASTEXITCODE) { throw 'Packaging failed' }
+$archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path $outputJar).Path)
+try {
+    $entry = $archive.GetEntry('pack.mcmeta')
+    if (!$entry) { throw 'Missing pack.mcmeta at jar root' }
+    $reader = [IO.StreamReader]::new($entry.Open())
+    try {
+        $pack = (ConvertFrom-Json -InputObject $reader.ReadToEnd()).pack
+        if ($pack.pack_format -ne 15 -or [string]::IsNullOrWhiteSpace($pack.description)) {
+            throw 'Invalid pack.mcmeta for Minecraft 1.20.1'
+        }
+    } finally {
+        $reader.Dispose()
+    }
+} finally {
+    $archive.Dispose()
+}
 Get-FileHash $outputJar

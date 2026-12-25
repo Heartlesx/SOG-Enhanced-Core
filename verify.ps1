@@ -1,10 +1,11 @@
 param(
-    [string]$JavaHome = 'G:\java17',
-    [string]$Libraries = 'G:\MC\PCL\.minecraft\libraries',
-    [string]$GtJar = 'G:\MC\PCL\.minecraft\versions\Sky of Grind\mods\gtceu-1.20.1-7.4.1.jar'
+    [string]$JavaHome,
+    [string]$Libraries,
+    [string]$GtJar
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
+. .\scripts\paths.ps1
 . .\scripts\extract.ps1
 $mods = Split-Path $GtJar
 $jar = (Resolve-Path 'build\libs\SOG-Enhanced-Core-1.20.1-0.0.1.jar').Path

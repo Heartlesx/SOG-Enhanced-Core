@@ -3,3 +3,4 @@
 /logs/
 *.class
 *.jar
+/local.paths.psd1
