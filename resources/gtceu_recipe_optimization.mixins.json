@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "gro.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "LookupMixin", "LogicMixin", "ModifiersMixin", "ProxyMixin",
+    "SlotMixin", "ExpandedSlotMixin", "FluidSlotMixin", "ExpandedFluidSlotMixin",
+    "HandlerListMixin", "ParallelInputsMixin", "RunnerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="LGPL-3.0-only"
+
+[[mods]]
+modId="gtceu_recipe_optimization"
+version="1.0.0-test.6"
+authors="Extra_RawStyle"
+displayName="GTCEu Recipe Optimization"
+displayTest="IGNORE_ALL_VERSION"
+description="Deduplicates shared ME pattern buffer inputs during recipe lookup and diagnoses slow server ticks."
+
+[[dependencies.gtceu_recipe_optimization]]
+modId="gtceu"
+mandatory=true
+versionRange="[7.4.1]"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.gtceu_recipe_optimization]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
