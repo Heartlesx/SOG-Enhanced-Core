@@ -15,26 +15,23 @@ $deps = @(
 )
 $classpath = ($deps | ForEach-Object { Join-Path $Libraries $_ }) -join ';'
 $utils = Join-Path (Split-Path $GtJar) 'gtmutils-2.7.1.jar'
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-function Extract-Library($archive, $entry, $output) {
-    $zip = [IO.Compression.ZipFile]::OpenRead($archive)
-    try {
-        [IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry($entry), (Join-Path $PSScriptRoot $output), $true)
-    } finally {
-        $zip.Dispose()
-    }
-}
+. .\scripts\extract.ps1
 New-Item -ItemType Directory -Force -Path build | Out-Null
 Extract-Library $GtJar 'META-INF/jarjar/ldlib-forge-1.20.1-1.0.40.b.jar' 'build\ldlib.jar'
 Extract-Library $GtJar 'META-INF/jarjar/mixinextras-forge-0.5.2.jar' 'build\extras-forge.jar'
 Extract-Library (Join-Path $PSScriptRoot 'build\extras-forge.jar') 'META-INF/jars/MixinExtras-0.5.2.jar' 'build\extras.jar'
 $classpath += ";$GtJar;$utils;build\extras.jar;build\ldlib.jar"
 $classes = Join-Path $PSScriptRoot 'build\classes'
+if (Test-Path -LiteralPath $classes) {
+    $item = Get-Item -LiteralPath $classes
+    if ($item.FullName -ne $classes -or $item.LinkType -or (Get-Item build).LinkType) { throw 'Unexpected classes path' }
+    Remove-Item -LiteralPath $classes -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $classes,'build\libs' | Out-Null
 $sources = (Get-ChildItem src -Recurse -Filter *.java).FullName
 & "$JavaHome\bin\javac.exe" --release 17 -encoding UTF-8 -proc:none -cp $classpath -d $classes $sources
 if ($LASTEXITCODE) { throw 'Compile failed' }
-$outputJar = 'build\libs\GTCEu-Recipe-Optimization-1.20.1-1.0.0-test.6.jar'
+$outputJar = 'build\libs\SOG-Enhanced-Core-1.20.1-0.0.1.jar'
 & "$JavaHome\bin\jar.exe" cfm $outputJar MANIFEST.MF -C $classes . -C resources . LICENSE
 if ($LASTEXITCODE) { throw 'Packaging failed' }
 Get-FileHash $outputJar

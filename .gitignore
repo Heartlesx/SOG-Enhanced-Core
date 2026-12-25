@@ -1,0 +1,5 @@
+/build/
+/archives/
+/logs/
+*.class
+*.jar

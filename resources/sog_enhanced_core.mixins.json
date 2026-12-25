@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.extrarawstyle.sogcore.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "gtceu.recipe.LookupMixin",
+    "gtceu.recipe.LogicMixin",
+    "gtceu.recipe.ModifiersMixin",
+    "shared.ProxyMixin",
+    "gtceu.ae2.SlotMixin",
+    "gtmutils.ae2.ExpandedSlotMixin",
+    "gtceu.ae2.FluidSlotMixin",
+    "gtmutils.ae2.ExpandedFluidSlotMixin",
+    "gtceu.recipe.HandlerListMixin",
+    "gtceu.recipe.ParallelInputsMixin",
+    "gtceu.recipe.RunnerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

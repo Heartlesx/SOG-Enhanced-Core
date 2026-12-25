@@ -3,21 +3,21 @@ loaderVersion="[47,48)"
 license="LGPL-3.0-only"
 
 [[mods]]
-modId="gtceu_recipe_optimization"
-version="1.0.0-test.6"
+modId="sog_enhanced_core"
+version="0.0.1"
 authors="Extra_RawStyle"
-displayName="GTCEu Recipe Optimization"
+displayName="SOG-Enhanced-Core"
 displayTest="IGNORE_ALL_VERSION"
-description="Deduplicates shared ME pattern buffer inputs during recipe lookup and diagnoses slow server ticks."
+description="Sky of Grind fixes and enhancements. Deduplicates shared ME pattern buffer inputs during recipe lookup and diagnoses slow server ticks."
 
-[[dependencies.gtceu_recipe_optimization]]
+[[dependencies.sog_enhanced_core]]
 modId="gtceu"
 mandatory=true
 versionRange="[7.4.1]"
 ordering="AFTER"
 side="BOTH"
 
-[[dependencies.gtceu_recipe_optimization]]
+[[dependencies.sog_enhanced_core]]
 modId="minecraft"
 mandatory=true
 versionRange="[1.20.1]"
