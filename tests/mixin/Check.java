@@ -19,7 +19,8 @@ public class Check {
         Thread.currentThread().setContextClassLoader(Launch.classLoader);
         MixinBootstrap.init();
         com.llamalad7.mixinextras.MixinExtrasBootstrap.init();
-        MixinEnvironment.getDefaultEnvironment().setSide(MixinEnvironment.Side.SERVER);
+        boolean client = args.length > 0 && args[0].equals("client");
+        MixinEnvironment.getDefaultEnvironment().setSide(client ? MixinEnvironment.Side.CLIENT : MixinEnvironment.Side.SERVER);
         Mixins.addConfiguration("sog_enhanced_core.mixins.json");
         var phase = MixinEnvironment.class.getDeclaredMethod("gotoPhase",MixinEnvironment.Phase.class);
         phase.setAccessible(true);
@@ -36,10 +37,14 @@ public class Check {
             targets.add("com.gregtechceu.gtceu.integration.ae2.machine.trait.ProxySlotRecipeHandler$Proxy"+type+"RecipeHandler");
             targets.add("net.neganote.gtutilities.integration.ae2.machine.trait.ExpandedProxySlotRecipeHandler$Proxy"+type+"RecipeHandler");
         }
+        if (client) targets = List.of("com.gregtechceu.gtceu.integration.emi.recipe.Ae2PatternTerminalHandler",
+                "appeng.integration.modules.emi.EmiEncodePatternHandler");
         for (String name : targets) {
             byte[] raw=Launch.classLoader.getClassBytes(name);
             byte[] result=proxy.transform(name,name,raw);
             String code = new String(result, java.nio.charset.StandardCharsets.ISO_8859_1);
+            if (client && !(code.contains("sec$multiblockOutput") && code.contains("MultiblockInfoEmiRecipe")
+                    && code.contains("SECController") && code.contains("f_42690_"))) throw new AssertionError(name);
             if (name.contains("$Slot") && !code.contains("sec$empty")) throw new AssertionError(name);
             if (name.endsWith("RecipeCapability") && !(code.contains("sec$read") && code.contains("sec$include")))
                 throw new AssertionError(name);

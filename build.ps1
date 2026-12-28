@@ -21,7 +21,7 @@ New-Item -ItemType Directory -Force -Path build | Out-Null
 Extract-Library $GtJar 'META-INF/jarjar/ldlib-forge-1.20.1-1.0.40.b.jar' 'build\ldlib.jar'
 Extract-Library $GtJar 'META-INF/jarjar/mixinextras-forge-0.5.2.jar' 'build\extras-forge.jar'
 Extract-Library (Join-Path $PSScriptRoot 'build\extras-forge.jar') 'META-INF/jars/MixinExtras-0.5.2.jar' 'build\extras.jar'
-$classpath += ";$GtJar;$utils;build\extras.jar;build\ldlib.jar"
+$classpath += ";$GtJar;$utils;$aeJar;$emiJar;build\extras.jar;build\ldlib.jar"
 $classes = Join-Path $PSScriptRoot 'build\classes'
 if (Test-Path -LiteralPath $classes) {
     $item = Get-Item -LiteralPath $classes

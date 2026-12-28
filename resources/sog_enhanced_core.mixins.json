@@ -16,6 +16,9 @@
     "gtceu.recipe.ParallelInputsMixin",
     "gtceu.recipe.RunnerMixin"
   ],
+  "client": [
+    "emi.MultiblockPatternMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
