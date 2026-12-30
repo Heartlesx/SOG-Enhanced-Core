@@ -7,6 +7,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 . .\scripts\paths.ps1
 $deps = @(
+    'it\unimi\dsi\fastutil\8.5.9\fastutil-8.5.9.jar'
     'com\mojang\datafixerupper\6.0.8\datafixerupper-6.0.8.jar'
     'com\mojang\brigadier\1.1.8\brigadier-1.1.8.jar'
     'net\minecraftforge\fmlcore\1.20.1-47.4.3\fmlcore-1.20.1-47.4.3.jar'

@@ -1,4 +1,6 @@
 import com.extrarawstyle.sogcore.gtceu.recipe.*;
+import com.extrarawstyle.sogcore.gtceu.ae2.FluidOutputBuffer;
+import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import java.util.*;
 import com.gregtechceu.gtceu.api.machine.trait.*;
 import com.gregtechceu.gtceu.integration.ae2.machine.trait.InternalSlotRecipeHandler;
@@ -60,7 +62,37 @@ public class Verify {
         System.out.println("slots="+slots+" fluid="+fluid+" handlers="+original.size()+" -> "+result.size());
     }
 
+    static void fluidOutput() {
+        record Key(String fluid, String tag) {}
+        var storage = new Object2LongOpenHashMap<Key>();
+        Key water = new Key("water", "");
+        Key tagged = new Key("water", "a");
+        Key oil = new Key("oil", "");
+        assert FluidOutputBuffer.fill(storage, water, Integer.MAX_VALUE, false) == Integer.MAX_VALUE;
+        assert storage.isEmpty();
+        assert FluidOutputBuffer.fill(storage, tagged, 100, true) == 100;
+        assert FluidOutputBuffer.fill(storage, oil, 200, true) == 200;
+        for (int i = 1; i <= 1000; i++) {
+            assert FluidOutputBuffer.fill(storage, water, 1_000_000_000, true) == 1_000_000_000;
+            assert storage.getLong(water) == i * 1_000_000_000L;
+        }
+        assert storage.getLong(tagged) == 100 && storage.getLong(oil) == 200;
+        storage.put(water, Long.MAX_VALUE - 7);
+        assert FluidOutputBuffer.fill(storage, water, Integer.MAX_VALUE, false) == 7;
+        assert storage.getLong(water) == Long.MAX_VALUE - 7;
+        assert FluidOutputBuffer.fill(storage, water, Integer.MAX_VALUE, true) == 7;
+        assert FluidOutputBuffer.fill(storage, water, 1, true) == 0;
+        assert storage.getLong(water) == Long.MAX_VALUE;
+        storage.put(water, -1L);
+        assert FluidOutputBuffer.fill(storage, water, 1, true) == 0;
+        assert storage.getLong(water) == -1;
+        assert FluidOutputBuffer.fill(storage, oil, -1, true) == 0;
+        assert storage.getLong(oil) == 200;
+        System.out.println("PASS ME fluid output: simulation, distinct keys, 1T, long limit");
+    }
+
     public static void main(String[] args) {
+        fluidOutput();
         for (int capacity = 0; capacity <= 256; capacity++) {
             int available = capacity;
             assert WireParallel.largest(256, count -> count <= available) == available;

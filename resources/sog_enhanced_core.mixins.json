@@ -12,6 +12,8 @@
     "gtceu.ae2.SlotMixin",
     "gtmutils.ae2.ExpandedSlotMixin",
     "gtceu.ae2.FluidSlotMixin",
+    "gtceu.ae2.OutputHatchAccessor",
+    "gtceu.ae2.FluidOutputMixin",
     "gtmutils.ae2.ExpandedFluidSlotMixin",
     "gtceu.recipe.HandlerListMixin",
     "gtceu.recipe.ParallelInputsMixin",

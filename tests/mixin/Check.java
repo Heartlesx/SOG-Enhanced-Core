@@ -47,6 +47,9 @@ public class Check {
         targets.add("com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerList");
         targets.add("com.gregtechceu.gtceu.api.recipe.RecipeRunner");
         targets.add("com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic");
+        String hatch = "com.gregtechceu.gtceu.integration.ae2.machine.MEOutputHatchPartMachine";
+        targets.add(hatch);
+        targets.add(hatch + "$FluidStorageDelegate");
         targets.add("com.lowdragmc.lowdraglib.async.AsyncThreadData");
         targets.add("com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine");
         String torch = "torcherino.block.entity.TorcherinoBlockEntity";
@@ -64,6 +67,19 @@ public class Check {
             byte[] raw=Launch.classLoader.getClassBytes(name);
             byte[] result=proxy.transform(name,name,raw);
             String code = new String(result, java.nio.charset.StandardCharsets.ISO_8859_1);
+            if (name.equals(hatch) && !code.contains("sec$fluidOutputBuffer")) throw new AssertionError(name);
+            if (name.equals(hatch + "$FluidStorageDelegate")) {
+                ClassNode type = new ClassNode();
+                new ClassReader(result).accept(type, ClassReader.SKIP_DEBUG);
+                int injections = 0;
+                for (var method : type.methods) {
+                    if (!method.name.equals("fill")) continue;
+                    for (var insn : method.instructions) {
+                        if (insn instanceof MethodInsnNode call && call.name.contains("sec$fillFluidOutput")) injections++;
+                    }
+                }
+                if (injections != 1) throw new AssertionError("Fluid output injections: " + injections);
+            }
             if (name.endsWith("AsyncThreadData") && !code.contains("sec$stopSync")) throw new AssertionError(name);
             if (name.endsWith("WorkableMultiblockMachine") && !code.contains("sec$unsubscribeSnapshot")) throw new AssertionError(name);
             if (name.equals(torch) && !code.contains("sec$stopNeighborUpdate")) throw new AssertionError(name);
