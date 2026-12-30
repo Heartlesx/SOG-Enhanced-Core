@@ -8,8 +8,6 @@
     "shutdown.PartUnloadMixin",
     "shutdown.TorchUnloadMixin",
     "gtceu.recipe.LookupMixin",
-    "gtceu.recipe.LogicMixin",
-    "gtceu.recipe.ModifiersMixin",
     "shared.ProxyMixin",
     "gtceu.ae2.SlotMixin",
     "gtmutils.ae2.ExpandedSlotMixin",

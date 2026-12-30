@@ -1,7 +1,5 @@
 import com.extrarawstyle.sogcore.gtceu.recipe.*;
-import com.extrarawstyle.sogcore.diagnostics.Diagnostics;
 import java.util.*;
-import java.nio.file.*;
 import com.gregtechceu.gtceu.api.machine.trait.*;
 import com.gregtechceu.gtceu.integration.ae2.machine.trait.InternalSlotRecipeHandler;
 import net.neganote.gtutilities.integration.ae2.machine.trait.ExpandedInternalSlotRecipeHandler;
@@ -60,33 +58,23 @@ public class Verify {
         assert result.size()==expected.size();
         for(int i=0;i<expected.size();i++) assert expected.get(i)==result.get(i);
         System.out.println("slots="+slots+" fluid="+fluid+" handlers="+original.size()+" -> "+result.size());
-        Diagnostics.handlers(original.size(),result.size());
     }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
+        for (int capacity = 0; capacity <= 256; capacity++) {
+            int available = capacity;
+            assert WireParallel.largest(256, count -> count <= available) == available;
+        }
+        assert WireParallel.largest(256, count -> count <= 13 || count <= 37) == 37;
+        assert WireParallel.largest(16, count -> true) == 16;
         Object item = new NotifiableItemStackHandler();
         List<?> other = List.of(item,item);
         assert Inputs.candidates(other)==other;
-        Diagnostics.startTick();
-        Diagnostics.begin(new Object());
         proxies(new NotifiableItemStackHandler(), new NotifiableItemStackHandler());
         proxies(new NotifiableFluidTank(), new NotifiableFluidTank());
         for(int slots:new int[]{27,72}) {
             test(slots,false);
             test(slots,true);
         }
-        Diagnostics.finish();
-        Diagnostics.beginCycle(new Object());
-        Diagnostics.startPhase();
-        Thread.sleep(5);
-        Diagnostics.endPhase(1);
-        Diagnostics.finish();
-        Thread.sleep(2450);
-        Diagnostics.endTick();
-        String log = Files.readString(Path.of("logs/sog-enhanced-core.log"));
-        log = log.substring(log.lastIndexOf("0.0.1 server tick monitor started"));
-        assert log.contains("cycle_us=") && log.contains("proxy_skipped=200");
-        assert log.contains("2s TIMED_WAITING") && log.contains("Verify.main");
-        System.out.println(log.substring(Math.max(0,log.length()-550)));
     }
 }

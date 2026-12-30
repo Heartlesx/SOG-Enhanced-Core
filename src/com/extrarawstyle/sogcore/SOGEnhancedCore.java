@@ -1,8 +1,5 @@
 package com.extrarawstyle.sogcore;
 
-import com.extrarawstyle.sogcore.diagnostics.Diagnostics;
-
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -25,14 +22,5 @@ public final class SOGEnhancedCore {
     @SubscribeEvent
     public static void stopped(ServerStoppedEvent event) {
         stopping = false;
-    }
-
-    @SubscribeEvent
-    public static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.START) {
-            Diagnostics.startTick();
-        } else {
-            Diagnostics.endTick();
-        }
     }
 }

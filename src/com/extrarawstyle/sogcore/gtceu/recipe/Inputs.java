@@ -1,7 +1,5 @@
 package com.extrarawstyle.sogcore.gtceu.recipe;
 
-import com.extrarawstyle.sogcore.diagnostics.Diagnostics;
-
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableItemStackHandler;
 import java.util.ArrayList;
@@ -35,17 +33,13 @@ public final class Inputs {
         IdentityHashMap<Object, Boolean> seen = new IdentityHashMap<>();
         List<Object> filtered = null;
         int index = 0;
-        int proxies = 0;
-        int skipped = 0;
         for (Object handler : handlers) {
             // Resolve on each lookup so disconnects and rebinding take effect immediately.
             Object target = handler;
             if (handler instanceof ProxyTarget proxy) {
-                proxies++;
                 target = proxy.sec$inventory();
             }
             if (empty(target) || (shared(target) && seen.put(target, Boolean.TRUE) != null)) {
-                if (handler instanceof ProxyTarget) skipped++;
                 if (filtered == null) {
                     filtered = new ArrayList<>(handlers.subList(0, index));
                 }
@@ -54,7 +48,6 @@ public final class Inputs {
             }
             index++;
         }
-        if (proxies > 0) Diagnostics.proxies(proxies, skipped);
         return filtered == null ? handlers : filtered;
     }
 }
