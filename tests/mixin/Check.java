@@ -6,8 +6,25 @@ import org.spongepowered.asm.launch.MixinBootstrap;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.transformer.Proxy;
 import org.objectweb.asm.*;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 
 public class Check {
+    static void checkWirePaths(byte[] result) {
+        ClassNode type = new ClassNode();
+        new ClassReader(result).accept(type, ClassReader.SKIP_DEBUG);
+        for (String path : List.of("getParallelAmount", "getParallelAmountWithoutEU")) {
+            int calls = 0;
+            for (var method : type.methods) {
+                if (!method.name.equals(path)) continue;
+                for (var instruction : method.instructions) {
+                    if (instruction instanceof MethodInsnNode call && call.name.contains("sec$wireParallel")) calls++;
+                }
+            }
+            if (calls != 2) throw new AssertionError(path + " wire checks: " + calls);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         List<URL> urls = new ArrayList<>();
         for (String entry : System.getProperty("java.class.path").split(";"))
@@ -26,10 +43,14 @@ public class Check {
         phase.setAccessible(true);
         phase.invoke(null,MixinEnvironment.Phase.DEFAULT);
         Proxy proxy = new Proxy();
-        List<String> targets = new ArrayList<>(List.of("com.gregtechceu.gtceu.api.recipe.lookup.GTRecipeLookup",
-                "com.gregtechceu.gtceu.api.machine.trait.RecipeLogic","com.gregtechceu.gtceu.common.data.GTRecipeModifiers"));
+        List<String> targets = new ArrayList<>(List.of("com.gregtechceu.gtceu.api.recipe.lookup.GTRecipeLookup"));
         targets.add("com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerList");
         targets.add("com.gregtechceu.gtceu.api.recipe.RecipeRunner");
+        targets.add("com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic");
+        targets.add("com.lowdragmc.lowdraglib.async.AsyncThreadData");
+        targets.add("com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine");
+        String torch = "torcherino.block.entity.TorcherinoBlockEntity";
+        if (Launch.classLoader.getClassBytes(torch) != null) targets.add(torch);
         for (String type : List.of("Item","Fluid")) {
             targets.add("com.gregtechceu.gtceu.api.capability.recipe."+type+"RecipeCapability");
             targets.add("com.gregtechceu.gtceu.integration.ae2.machine.trait.InternalSlotRecipeHandler$Slot"+type+"RecipeHandler");
@@ -43,6 +64,9 @@ public class Check {
             byte[] raw=Launch.classLoader.getClassBytes(name);
             byte[] result=proxy.transform(name,name,raw);
             String code = new String(result, java.nio.charset.StandardCharsets.ISO_8859_1);
+            if (name.endsWith("AsyncThreadData") && !code.contains("sec$stopSync")) throw new AssertionError(name);
+            if (name.endsWith("WorkableMultiblockMachine") && !code.contains("sec$unsubscribeSnapshot")) throw new AssertionError(name);
+            if (name.equals(torch) && !code.contains("sec$stopNeighborUpdate")) throw new AssertionError(name);
             if (client && !(code.contains("sec$multiblockOutput") && code.contains("MultiblockInfoEmiRecipe")
                     && code.contains("SECController") && code.contains("f_42690_"))) throw new AssertionError(name);
             if (name.contains("$Slot") && !code.contains("sec$empty")) throw new AssertionError(name);
@@ -50,6 +74,7 @@ public class Check {
                 throw new AssertionError(name);
             if (name.endsWith("RecipeHandlerList") && !code.contains("sec$handle")) throw new AssertionError(name);
             if (name.endsWith("RecipeRunner") && !code.contains("sec$simulateBus")) throw new AssertionError(name);
+            if (name.endsWith("ParallelLogic")) checkWirePaths(result);
             if (name.contains("$Proxy") && !new String(result,java.nio.charset.StandardCharsets.ISO_8859_1).contains("sec$inventory"))
                 throw new AssertionError(name);
             java.nio.file.Files.write(java.nio.file.Path.of(name+".class"), result);

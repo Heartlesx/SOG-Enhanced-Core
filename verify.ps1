@@ -22,6 +22,8 @@ $libs = Get-ChildItem $Libraries -Recurse -File | Where-Object { $_.Name -match 
 $cp = ($libs.FullName -join ';') + ";$work;$work\extras.jar;$jar;$GtJar;$mods\gtmutils-2.7.1.jar;$PSScriptRoot\build\ldlib.jar"
 $cp += ";$aeJar;$emiJar;$Libraries\it\unimi\dsi\fastutil\8.5.9\fastutil-8.5.9.jar"
 $cp += ";$Libraries\net\minecraft\client\1.20.1-20230612.114412\client-1.20.1-20230612.114412-srg.jar"
+$torch = Get-ChildItem -LiteralPath $mods -File -Filter 'Torcherino-forge-1.20.1-*.jar'
+if ($torch) { $cp += ';' + ($torch.FullName -join ';') }
 & "$JavaHome\bin\javac.exe" -proc:none -encoding UTF-8 -cp $cp -d $work tests\mixin\Check.java
 if ($LASTEXITCODE) { throw 'Mixin check compilation failed' }
 $files = (Get-ChildItem tests\fixtures,tests\regression,tests\benchmark -Recurse -Filter *.java).FullName

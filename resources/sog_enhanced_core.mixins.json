@@ -4,6 +4,9 @@
   "package": "com.extrarawstyle.sogcore.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "shutdown.AutoSyncMixin",
+    "shutdown.PartUnloadMixin",
+    "shutdown.TorchUnloadMixin",
     "gtceu.recipe.LookupMixin",
     "gtceu.recipe.LogicMixin",
     "gtceu.recipe.ModifiersMixin",
@@ -14,6 +17,7 @@
     "gtmutils.ae2.ExpandedFluidSlotMixin",
     "gtceu.recipe.HandlerListMixin",
     "gtceu.recipe.ParallelInputsMixin",
+    "gtceu.recipe.ParallelTraceMixin",
     "gtceu.recipe.RunnerMixin"
   ],
   "client": [
