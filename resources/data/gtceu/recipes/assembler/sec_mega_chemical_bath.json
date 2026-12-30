@@ -1,0 +1,26 @@
+{
+  "type": "gtceu:assembler",
+  "inputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 32, "ingredient": { "item": "gtceu:iv_chemical_bath" } } },
+      { "content": { "type": "gtceu:sized", "count": 32, "ingredient": { "item": "gtceu:luv_ore_washer" } } },
+      { "content": { "type": "gtceu:sized", "count": 4, "ingredient": { "item": "gtceu:large_chemical_bath" } } },
+      { "content": { "type": "gtceu:sized", "count": 8, "ingredient": { "tag": "gtceu:circuits/luv" } } },
+      { "content": { "type": "gtceu:sized", "count": 8, "ingredient": { "item": "gtceu:iv_256a_laser_target_hatch" } } }
+    ],
+    "fluid": [
+      { "content": { "amount": 8000, "value": [{ "fluid": "gtceu:polybenzimidazole" }] } }
+    ]
+  },
+  "tickInputs": {
+    "eu": [
+      { "content": { "voltage": 7700, "amperage": 1 } }
+    ]
+  },
+  "outputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "gtceu:sec_mega_chemical_bath" } } }
+    ]
+  },
+  "duration": 2400
+}

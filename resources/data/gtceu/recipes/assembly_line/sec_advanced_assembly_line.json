@@ -1,0 +1,28 @@
+{
+  "type": "gtceu:assembly_line",
+  "inputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "gtceu:zpm_field_generator" } } },
+      { "content": { "type": "gtceu:sized", "count": 16, "ingredient": { "item": "gtceu:quantum_star" } } },
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "gtceu:creative_data_access_hatch" } } },
+      { "content": { "type": "gtceu:sized", "count": 8, "ingredient": { "tag": "gtceu:circuits/zpm" } } },
+      { "content": { "type": "gtceu:sized", "count": 8, "ingredient": { "item": "gtceu:assembly_line" } } }
+    ],
+    "fluid": [
+      { "content": { "amount": 64000, "value": [{ "fluid": "gtceu:lubricant" }] } },
+      { "content": { "amount": 32000, "value": [{ "fluid": "gtceu:soldering_alloy" }] } },
+      { "content": { "amount": 32000, "value": [{ "fluid": "gtceu:polybenzimidazole" }] } }
+    ]
+  },
+  "tickInputs": {
+    "eu": [
+      { "content": { "voltage": 123208, "amperage": 1 } }
+    ]
+  },
+  "outputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "gtceu:sec_advanced_assembly_line" } } }
+    ]
+  },
+  "duration": 1200
+}

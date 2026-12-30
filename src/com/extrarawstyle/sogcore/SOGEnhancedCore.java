@@ -1,9 +1,13 @@
 package com.extrarawstyle.sogcore;
 
+import com.extrarawstyle.sogcore.multiblock.SECMachines;
+import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod("sog_enhanced_core")
 @Mod.EventBusSubscriber(modid = "sog_enhanced_core")
@@ -12,6 +16,11 @@ public final class SOGEnhancedCore {
 
     public static boolean isStopping() {
         return stopping;
+    }
+
+    public SOGEnhancedCore(FMLJavaModLoadingContext context) {
+        context.getModEventBus()
+                .addGenericListener(MachineDefinition.class, SECMachines::register);
     }
 
     @SubscribeEvent

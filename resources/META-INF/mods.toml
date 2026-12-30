@@ -7,7 +7,6 @@ modId="sog_enhanced_core"
 version="0.0.1"
 authors="Extra_RawStyle"
 displayName="SOG-Enhanced-Core"
-displayTest="IGNORE_ALL_VERSION"
 description="Industrial multiblocks, ME pattern buffer optimizations and GTCEu integration for Sky of Grind."
 
 [[dependencies.sog_enhanced_core]]
