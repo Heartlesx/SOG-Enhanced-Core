@@ -23,6 +23,7 @@ public final class SECMachines {
         MegaChemicalBath.register();
         MassSmeltingCluster.register();
         IndustrialBender.register();
+        AdvancedIndustrialLaserEngraver.register();
     }
 
     static Block block(String path) {
