@@ -2,6 +2,9 @@
   "parent": "minecraft:block/block",
   "loader": "gtceu:machine",
   "machine": "gtceu:sec_advanced_industrial_laser_engraver",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/gcym/laser_safe_engraving_casing"
+  },
   "variants": {
     "is_formed=false,recipe_logic_status=idle": {
       "model": {

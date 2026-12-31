@@ -1,6 +1,10 @@
 package com.extrarawstyle.sogcore.multiblock;
 
+import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
 import com.gregtechceu.gtceu.api.capability.IParallelHatch;
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.EURecipeCapability;
+import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
@@ -8,14 +12,17 @@ import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import com.gregtechceu.gtceu.api.machine.multiblock.DummyCleanroom;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.misc.EnergyContainerList;
 import com.gregtechceu.gtceu.api.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
+import com.gregtechceu.gtceu.api.machine.trait.NotifiableLaserContainer;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.registry.GTRegistration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
@@ -44,6 +51,25 @@ final class AdvancedIndustrialLaserEngraver extends WorkableElectricMultiblockMa
             if (part instanceof IParallelHatch hatch) total += hatch.getCurrentParallel();
         }
         return total;
+    }
+
+    // The fixed K lens is an IV 4096A laser target hatch whose NotifiableLaserContainer registers
+    // as IO.IN + EURecipeCapability and IEnergyContainer (8192V / 4096A). Vanilla getEnergyContainer()
+    // merges it into EnergyContainerList, inflating inputVoltage and getOverclockVoltage() to UIV
+    // while the laser buffer itself supplies 0 EU. Exclude laser hatch buffers here.
+    @Override
+    public EnergyContainerList getEnergyContainer() {
+        List<IRecipeHandler<?>> handlers = getCapabilitiesFlat(IO.IN, EURecipeCapability.CAP);
+        if (handlers.isEmpty()) {
+            handlers = getCapabilitiesFlat(IO.OUT, EURecipeCapability.CAP);
+        }
+        List<IEnergyContainer> containers = new ArrayList<>();
+        for (var handler : handlers) {
+            if (handler instanceof IEnergyContainer container && !(handler instanceof NotifiableLaserContainer)) {
+                containers.add(container);
+            }
+        }
+        return this.energyContainer = new EnergyContainerList(containers);
     }
 
     // GTCEu GUI, Jade and TOP read this while idle and the recipe count while active.
