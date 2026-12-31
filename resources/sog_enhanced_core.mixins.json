@@ -21,7 +21,11 @@
     "gtceu.recipe.RunnerMixin"
   ],
   "client": [
-    "emi.MultiblockPatternMixin"
+    "emi.MultiblockPatternMixin",
+    "circuit.Ae2PatternTerminalCircuitMixin",
+    "circuit.EmiEncodePatternCircuitMixin",
+    "circuit.EncodingHelperCraftingCircuitMixin",
+    "circuit.PatternTerminalCircuitButtonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

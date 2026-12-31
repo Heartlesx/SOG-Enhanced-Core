@@ -62,7 +62,9 @@ public class Check {
             targets.add("net.neganote.gtutilities.integration.ae2.machine.trait.ExpandedProxySlotRecipeHandler$Proxy"+type+"RecipeHandler");
         }
         if (client) targets = List.of("com.gregtechceu.gtceu.integration.emi.recipe.Ae2PatternTerminalHandler",
-                "appeng.integration.modules.emi.EmiEncodePatternHandler");
+                "appeng.integration.modules.emi.EmiEncodePatternHandler",
+                "appeng.integration.modules.jeirei.EncodingHelper",
+                "appeng.client.gui.AEBaseScreen");
         for (String name : targets) {
             byte[] raw=Launch.classLoader.getClassBytes(name);
             byte[] result=proxy.transform(name,name,raw);
@@ -83,8 +85,29 @@ public class Check {
             if (name.endsWith("AsyncThreadData") && !code.contains("sec$stopSync")) throw new AssertionError(name);
             if (name.endsWith("WorkableMultiblockMachine") && !code.contains("sec$unsubscribeSnapshot")) throw new AssertionError(name);
             if (name.equals(torch) && !code.contains("sec$stopNeighborUpdate")) throw new AssertionError(name);
-            if (client && !(code.contains("sec$multiblockOutput") && code.contains("MultiblockInfoEmiRecipe")
-                    && code.contains("SECController") && code.contains("f_42690_"))) throw new AssertionError(name);
+            if (client && name.equals("com.gregtechceu.gtceu.integration.emi.recipe.Ae2PatternTerminalHandler")
+                    && !(code.contains("sec$multiblockOutput") && code.contains("MultiblockInfoEmiRecipe")
+                    && code.contains("SECController") && code.contains("f_42690_")
+                    && code.contains("sec$convertProcessingInputs") && code.contains("CircuitConversionEngine")))
+                throw new AssertionError(name);
+            if (client && name.equals("appeng.integration.modules.emi.EmiEncodePatternHandler")
+                    && !(code.contains("sec$multiblockOutput") && code.contains("MultiblockInfoEmiRecipe")
+                    && code.contains("SECController") && code.contains("f_42690_")
+                    && code.contains("sec$convertProcessingInputs")
+                    && code.contains("CircuitConversionEngine")))
+                throw new AssertionError(name);
+            if (client && name.equals("appeng.integration.modules.jeirei.EncodingHelper")
+                    && !(code.contains("sec$resetCircuitCraftingFill") && code.contains("sec$convertCraftingGrid")
+                    && code.contains("sec$observeSelectedCraftingStack") && code.contains("CircuitCraftingHelper")
+                    && code.contains("sec$beginProcessingFill") && code.contains("sec$countBestMatchingCall")
+                    && code.contains("sec$observeSelectedProcessingStack") && code.contains("sec$finishProcessingFill")
+                    && code.contains("CircuitFillNotifier")))
+                throw new AssertionError(name);
+            if (client && name.equals("appeng.client.gui.AEBaseScreen")
+                    && !(code.contains("sec$addCircuitToggleButton") && code.contains("PatternEncodingTermScreen")
+                    && code.contains("CircuitToggleButton") && code.contains("sec$circuitToggleAdded")
+                    && code.contains("addToLeftToolbar")))
+                throw new AssertionError(name);
             if (name.contains("$Slot") && !code.contains("sec$empty")) throw new AssertionError(name);
             if (name.endsWith("RecipeCapability") && !(code.contains("sec$read") && code.contains("sec$include")))
                 throw new AssertionError(name);

@@ -36,10 +36,10 @@ try {
     if ($LASTEXITCODE) { throw 'EMI client transformation failed' }
     # Keep simulated handlers out of the real transformation classpath.
     $cp = "$jar;extras.jar;fixtures;$Libraries\it\unimi\dsi\fastutil\8.5.9\fastutil-8.5.9.jar"
-    & "$JavaHome\bin\javac.exe" -proc:none -encoding UTF-8 -cp $cp -d fixtures $files
+    & "$JavaHome\bin\javac.exe" -proc:none -nowarn -encoding UTF-8 -cp $cp -d fixtures $files
     if ($LASTEXITCODE) { throw 'Fixture compilation failed' }
     $pkg = 'com.extrarawstyle.sogcore.mixin.gtceu.recipe'
-    foreach ($test in 'Verify',"$pkg.Flow","$pkg.BusTest","$pkg.Layout") {
+    foreach ($test in 'Verify','CircuitTest',"$pkg.Flow","$pkg.BusTest","$pkg.Layout") {
         & "$JavaHome\bin\java.exe" -ea -cp $cp $test
         if ($LASTEXITCODE) { throw "Test failed: $test" }
     }
