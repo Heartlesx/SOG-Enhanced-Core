@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "ae2:memory_card" },
+    { "item": "gtceu:data_stick" },
+    { "tag": "gtceu:circuits/hv" }
+  ],
+  "result": {
+    "item": "sog_enhanced_core:pattern_buffer_shears"
+  }
+}

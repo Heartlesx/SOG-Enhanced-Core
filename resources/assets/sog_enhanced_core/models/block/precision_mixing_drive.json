@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "sog_enhanced_core:block/precision_mixing_drive/north",
+    "down": "sog_enhanced_core:block/precision_mixing_drive/down",
+    "up": "sog_enhanced_core:block/precision_mixing_drive/up",
+    "north": "sog_enhanced_core:block/precision_mixing_drive/north",
+    "south": "sog_enhanced_core:block/precision_mixing_drive/south",
+    "west": "sog_enhanced_core:block/precision_mixing_drive/west",
+    "east": "sog_enhanced_core:block/precision_mixing_drive/east"
+  }
+}

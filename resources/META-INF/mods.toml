@@ -22,3 +22,10 @@ mandatory=true
 versionRange="[1.20.1]"
 ordering="NONE"
 side="BOTH"
+
+[[dependencies.sog_enhanced_core]]
+modId="ae2"
+mandatory=true
+versionRange="[15.4,)"
+ordering="AFTER"
+side="BOTH"

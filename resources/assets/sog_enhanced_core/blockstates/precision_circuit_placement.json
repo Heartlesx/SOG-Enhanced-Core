@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sog_enhanced_core:block/precision_circuit_placement",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sog_enhanced_core:block/precision_circuit_placement"
+    },
+    "facing=south": {
+      "model": "sog_enhanced_core:block/precision_circuit_placement",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sog_enhanced_core:block/precision_circuit_placement",
+      "y": 270
+    }
+  }
+}

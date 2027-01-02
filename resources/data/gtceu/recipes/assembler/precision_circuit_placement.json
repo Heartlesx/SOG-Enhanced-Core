@@ -1,0 +1,30 @@
+{
+  "type": "gtceu:assembler",
+  "inputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 3, "ingredient": { "item": "gtceu:iv_circuit_assembler" } } },
+      { "content": { "type": "gtceu:sized", "count": 6, "ingredient": { "item": "gtceu:iv_robot_arm" } } },
+      { "content": { "type": "gtceu:sized", "count": 3, "ingredient": { "item": "gtceu:iv_sensor" } } },
+      { "content": { "type": "gtceu:sized", "count": 3, "ingredient": { "item": "gtceu:iv_emitter" } } },
+      { "content": { "type": "gtceu:sized", "count": 3, "ingredient": { "tag": "gtceu:circuits/luv" } } },
+      { "content": { "type": "gtceu:sized", "count": 96, "ingredient": { "item": "gtceu:fine_platinum_wire" } } }
+    ],
+    "fluid": [
+      { "content": { "amount": 3456, "value": [{ "fluid": "gtceu:soldering_alloy" }] } }
+    ]
+  },
+  "tickInputs": {
+    "eu": [
+      { "content": { "voltage": 7680, "amperage": 1 } }
+    ]
+  },
+  "outputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "sog_enhanced_core:precision_circuit_placement" } } }
+    ]
+  },
+  "duration": 1600,
+  "recipeConditions": [
+    { "type": "cleanroom", "cleanroom": "cleanroom" }
+  ]
+}

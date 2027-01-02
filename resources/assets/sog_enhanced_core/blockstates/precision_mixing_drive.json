@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "sog_enhanced_core:block/precision_mixing_drive",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "sog_enhanced_core:block/precision_mixing_drive"
+    },
+    "facing=south": {
+      "model": "sog_enhanced_core:block/precision_mixing_drive",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sog_enhanced_core:block/precision_mixing_drive",
+      "y": 270
+    }
+  }
+}

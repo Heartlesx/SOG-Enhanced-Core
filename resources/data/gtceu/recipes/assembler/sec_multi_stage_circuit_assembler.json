@@ -1,0 +1,31 @@
+{
+  "type": "gtceu:assembler",
+  "inputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 6, "ingredient": { "item": "gtceu:large_circuit_assembler" } } },
+      { "content": { "type": "gtceu:sized", "count": 24, "ingredient": { "item": "gtceu:iv_circuit_assembler" } } },
+      { "content": { "type": "gtceu:sized", "count": 24, "ingredient": { "item": "gtceu:iv_robot_arm" } } },
+      { "content": { "type": "gtceu:sized", "count": 12, "ingredient": { "item": "gtceu:iv_field_generator" } } },
+      { "content": { "type": "gtceu:sized", "count": 24, "ingredient": { "tag": "gtceu:circuits/luv" } } },
+      { "content": { "type": "gtceu:sized", "count": 48, "ingredient": { "item": "gtceu:hpic_chip" } } },
+      { "content": { "type": "gtceu:sized", "count": 4, "ingredient": { "item": "sog_enhanced_core:precision_circuit_placement" } } }
+    ],
+    "fluid": [
+      { "content": { "amount": 27648, "value": [{ "fluid": "gtceu:soldering_alloy" }] } }
+    ]
+  },
+  "tickInputs": {
+    "eu": [
+      { "content": { "voltage": 7680, "amperage": 1 } }
+    ]
+  },
+  "outputs": {
+    "item": [
+      { "content": { "type": "gtceu:sized", "count": 1, "ingredient": { "item": "gtceu:sec_multi_stage_circuit_assembler" } } }
+    ]
+  },
+  "duration": 6400,
+  "recipeConditions": [
+    { "type": "cleanroom", "cleanroom": "cleanroom" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "sog_enhanced_core:block/precision_circuit_placement/north",
+    "down": "sog_enhanced_core:block/precision_circuit_placement/down",
+    "up": "sog_enhanced_core:block/precision_circuit_placement/up",
+    "north": "sog_enhanced_core:block/precision_circuit_placement/north",
+    "south": "sog_enhanced_core:block/precision_circuit_placement/south",
+    "west": "sog_enhanced_core:block/precision_circuit_placement/west",
+    "east": "sog_enhanced_core:block/precision_circuit_placement/east"
+  }
+}

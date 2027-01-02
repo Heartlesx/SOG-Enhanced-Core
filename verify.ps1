@@ -39,7 +39,7 @@ try {
     & "$JavaHome\bin\javac.exe" -proc:none -nowarn -encoding UTF-8 -cp $cp -d fixtures $files
     if ($LASTEXITCODE) { throw 'Fixture compilation failed' }
     $pkg = 'com.extrarawstyle.sogcore.mixin.gtceu.recipe'
-    foreach ($test in 'Verify','CircuitTest',"$pkg.Flow","$pkg.BusTest","$pkg.Layout") {
+    foreach ($test in 'Verify','CircuitTest','SecEmiAliasTest',"$pkg.Flow","$pkg.BusTest","$pkg.Layout") {
         & "$JavaHome\bin\java.exe" -ea -cp $cp $test
         if ($LASTEXITCODE) { throw "Test failed: $test" }
     }

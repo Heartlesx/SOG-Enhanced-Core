@@ -1,5 +1,7 @@
 package com.extrarawstyle.sogcore;
 
+import com.extrarawstyle.sogcore.block.SECBlocks;
+import com.extrarawstyle.sogcore.item.SECItems;
 import com.extrarawstyle.sogcore.multiblock.SECMachines;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 
@@ -21,6 +23,8 @@ public final class SOGEnhancedCore {
     public SOGEnhancedCore(FMLJavaModLoadingContext context) {
         context.getModEventBus()
                 .addGenericListener(MachineDefinition.class, SECMachines::register);
+        SECBlocks.register(context.getModEventBus());
+        SECItems.register(context.getModEventBus());
     }
 
     @SubscribeEvent

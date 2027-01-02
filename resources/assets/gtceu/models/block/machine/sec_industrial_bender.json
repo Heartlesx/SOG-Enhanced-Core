@@ -3,7 +3,7 @@
   "loader": "gtceu:machine",
   "machine": "gtceu:sec_industrial_bender",
   "texture_overrides": {
-    "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+    "all": "gtceu:block/casings/solid/machine_casing_inert_ptfe"
   },
   "variants": {
     "is_formed=false,recipe_logic_status=idle": {
@@ -11,7 +11,7 @@
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -20,7 +20,7 @@
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -30,7 +30,7 @@
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front_active",
           "overlay_front_emissive": "gtceu:block/machines/bender/overlay_front_active_emissive",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -40,7 +40,7 @@
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front_active",
           "overlay_front_emissive": "gtceu:block/machines/bender/overlay_front_active_emissive",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -49,7 +49,7 @@
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -58,7 +58,7 @@
         "parent": "gtceu:block/machine/template/cube_all/sided",
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -68,7 +68,7 @@
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front_active",
           "overlay_front_emissive": "gtceu:block/machines/bender/overlay_front_active_emissive",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     },
@@ -78,7 +78,7 @@
         "textures": {
           "overlay_front": "gtceu:block/machines/bender/overlay_front_active",
           "overlay_front_emissive": "gtceu:block/machines/bender/overlay_front_active_emissive",
-          "all": "gtceu:block/casings/gcym/reaction_safe_mixing_casing"
+          "all": "gtceu:block/casings/gcym/secure_maceration_casing"
         }
       }
     }

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "sog_enhanced_core:precision_mixing_drive",
+    "sog_enhanced_core:high_pressure_fluid_regulator",
+    "sog_enhanced_core:precision_circuit_placement"
+  ]
+}

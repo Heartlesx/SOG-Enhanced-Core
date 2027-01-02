@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "sog_enhanced_core:block/high_pressure_fluid_regulator/north",
+    "down": "sog_enhanced_core:block/high_pressure_fluid_regulator/down",
+    "up": "sog_enhanced_core:block/high_pressure_fluid_regulator/up",
+    "north": "sog_enhanced_core:block/high_pressure_fluid_regulator/north",
+    "south": "sog_enhanced_core:block/high_pressure_fluid_regulator/south",
+    "west": "sog_enhanced_core:block/high_pressure_fluid_regulator/west",
+    "east": "sog_enhanced_core:block/high_pressure_fluid_regulator/east"
+  }
+}

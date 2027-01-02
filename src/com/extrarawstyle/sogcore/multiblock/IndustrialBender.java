@@ -9,8 +9,8 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 import com.gregtechceu.gtceu.api.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
+import com.gregtechceu.gtceu.api.pattern.TraceabilityPredicate;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
-import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.registry.GTRegistration;
 import java.util.List;
@@ -22,8 +22,10 @@ import net.minecraft.resources.ResourceLocation;
 final class IndustrialBender extends WorkableElectricMultiblockMachine {
     private static final String TOOLTIP_PREFIX = "sog_enhanced_core.machine.sec_industrial_bender.tooltip.";
 
+    private static final int BUILT_IN_PARALLEL = 4;
+
     private int parallelLimit() {
-        int total = 4;
+        int total = BUILT_IN_PARALLEL;
         for (var part : getParts()) {
             if (part instanceof IParallelHatch hatch) total += hatch.getCurrentParallel();
         }
@@ -40,11 +42,17 @@ final class IndustrialBender extends WorkableElectricMultiblockMachine {
             ChatFormatting.YELLOW, ChatFormatting.GOLD, ChatFormatting.GREEN, ChatFormatting.BLUE,
             ChatFormatting.GRAY, ChatFormatting.BLUE, ChatFormatting.GRAY, ChatFormatting.GRAY,
             ChatFormatting.GRAY, ChatFormatting.GRAY, ChatFormatting.DARK_AQUA, ChatFormatting.GRAY,
-            ChatFormatting.GRAY, ChatFormatting.GRAY, ChatFormatting.GRAY
+            ChatFormatting.GRAY, ChatFormatting.GRAY, ChatFormatting.GRAY, ChatFormatting.GRAY
     };
 
     IndustrialBender(IMachineBlockEntity holder) {
         super(holder);
+    }
+
+    @Override
+    public void addDisplayText(List<Component> textList) {
+        super.addDisplayText(textList);
+        SECMachines.appendOverclockAndParallelLines(this, textList, BUILT_IN_PARALLEL, parallelLimit());
     }
 
     static void register() {
@@ -53,73 +61,69 @@ final class IndustrialBender extends WorkableElectricMultiblockMachine {
                 .rotationState(RotationState.NON_Y_AXIS)
                 .recipeType(GTRecipeTypes.BENDER_RECIPES)
                 .recipeModifiers(
-                        (machine, recipe) -> ModifierFunction.builder().durationMultiplier(1 / 1.2).build(),
+                        (machine, recipe) -> ModifierFunction.builder().durationMultiplier(1 / 3.0).build(),
                         (machine, recipe) -> SECMachines.parallel(machine, recipe,
                                 ((IndustrialBender) machine).parallelLimit()),
-                        GTRecipeModifiers.OC_NON_PERFECT_SUBTICK,
-                        (machine, recipe) -> ModifierFunction.builder().eutMultiplier(0.9).build())
-                .appearanceBlock(() -> SECMachines.block("reaction_safe_mixing_casing"))
+                        SECMachines.UV_PERFECT_OVERCLOCK_SUBTICK,
+                        (machine, recipe) -> ModifierFunction.builder().eutMultiplier(0.8).build())
+                .appearanceBlock(() -> SECMachines.block("secure_maceration_casing"))
                 .tooltipBuilder((stack, tooltip) -> addTooltips(tooltip))
                 .pattern(IndustrialBender::createPattern)
                 .workableCasingModel(
-                        new ResourceLocation("gtceu", "block/casings/gcym/reaction_safe_mixing_casing"),
+                        new ResourceLocation("gtceu", "block/casings/gcym/secure_maceration_casing"),
                         new ResourceLocation("gtceu", "block/machines/bender"))
                 .register();
     }
 
     private static BlockPattern createPattern(MultiblockMachineDefinition definition) {
         FactoryBlockPattern pattern = FactoryBlockPattern.start();
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "RRRR               ", "RRRR               ",
-                "                   ", "                   ", "                   ", "                   ",
-                "                   ", "                   ", "                   ", "                   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          O   ", "KKKKPOGGGGGGGGOP   ",
-                "L L POGGGGGGGGOP   ", "    O          O   ", "    O          O   ", "    O          O   ",
-                "    O          O   ", "                   ", "                   ", "                   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          OS S", "KKKKPOGGGGGGGGOPS S",
-                "L L POGGGGGGGGOPS S", "               AABB", "                BBB", "                S S",
-                "    O          OS S", "                BBB", "                   ", "                   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          O   ", "KKKK               ",
-                "L L                ", "                BBB", "    POLLLLLLLLOPBBB", "    POLLLLLLLLOP  S",
-                "    O          O  S", "    B  L  L  L BBBB", "    B  M  M  M B NN", "    RRRRRRRRRRRR   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          O   ", "KKKK               ",
-                "L L                ", "                BBB", "    POLLLLLLLLOPBBB", "    POLLLLLLLLOPS S",
-                "    O          OS S", "    B  L  L  L BBBB", "    B  M  M  M B NN", "    RRRRRRRRRRRR   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          O   ", "KKKKPOLLLLLLLLOP   ",
-                "L L POLLLLLLLLOP   ", "                BBB", "                BBB", "                  S",
-                "    O          O  S", "                BBB", "                 NN", "                 D ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "KKKKKKKKKKKKKKKKKKK", "KKKKO          OS S", "KKKKPOLLLLLLLLOPS S",
-                "L L POLLLLLLLLOPS S", "    O          OBBB", "    O          OBBB", "    O          O  S",
-                "    O          O  S", "                BBB", "                 NN", "                   ",
-                "                   ");
-        pattern.aisle("KKKKKKKKKKKKKKKKKKK", "YYKKKKKKSSSSSKKKKYY", "RRRR    SSCSS      ", "RRRR    SSSSS      ",
-                "        BBBBB      ", "                BBB", "                BBB", "                S S",
-                "                S S", "                BBB", "                   ", "                   ",
-                "                   ");
+        // Progressive roller arc bender: 11 wide (x) × 5 high (y) × 5 deep (z).
+        // aisle a corresponds to z = a (a=0 back, a=4 front); 5 rows for y = 0..4 (bottom to top).
+        // All 55 y=0 base cells are S (hatch-capable); every y > 0 position forbids hatches.
+        pattern.aisle( // a=0, z=0 (back)
+                "SSSSSSSSSSS",
+                "GRRRRRRRRRG",
+                "M PPPPPPP M",
+                "GRRRRRRRRRG",
+                "           ");
+        pattern.aisle( // a=1, z=1
+                "SSSSSSSSSSS",
+                "GRRRRRRRRRG",
+                "M PPPPPPP M",
+                "GRRRRRRRRRG",
+                "           ");
+        pattern.aisle( // a=2, z=2
+                "SSSSSSSSSSS",
+                "M         M",
+                "GRRRRRRRRRG",
+                "M PPPPPPP M",
+                "GRRRRRRRRRG");
+        pattern.aisle( // a=3, z=3
+                "SSSSSSSSSSS",
+                "M         M",
+                "GRRRRRRRRRG",
+                "M PPPPPPP M",
+                "GRRRRRRRRRG");
+        pattern.aisle( // a=4, z=4 (front)
+                "SSSSSSSSSSS",
+                "Y   MCM   Y",
+                "GRRRRRRRRRG",
+                "M PPPPPPP M",
+                "           ");
+
+        TraceabilityPredicate hatchCasing = Predicates.blocks(SECMachines.block("inert_machine_casing"))
+                .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+                .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(2))
+                .or(SECMachines.ports());
 
         return pattern
                 .where('C', Predicates.controller(Predicates.blocks(definition.getBlock())))
-                .where('S', Predicates.blocks(SECMachines.block("reaction_safe_mixing_casing"))
-                    .or(Predicates.abilities(PartAbility.MAINTENANCE).setExactLimit(1))
-                    .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
-                    .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(2))
-                    .or(SECMachines.ports()))
-                .where('A', Predicates.blocks(SECMachines.block("assembly_line_casing")))
-                .where('B', Predicates.blocks(SECMachines.block("blue_metal_sheet")))
-                .where('D', Predicates.blocks(SECMachines.block("red_lamp")))
-                .where('G', Predicates.blocks(SECMachines.block("gray_metal_sheet")))
-                .where('K', Predicates.blocks(SECMachines.block("black_metal_sheet")))
-                .where('L', Predicates.blocks(SECMachines.block("light_gray_metal_sheet")))
-                .where('M', Predicates.blocks(SECMachines.block("shock_proof_cutting_casing")))
-                .where('N', Predicates.blocks(SECMachines.block("secure_maceration_casing")))
-                .where('O', Predicates.blocks(SECMachines.block("solid_machine_casing")))
-                .where('P', Predicates.blocks(SECMachines.block("steel_pipe_casing")))
-                .where('R', Predicates.blocks(SECMachines.block("red_metal_sheet")))
+                .where('S', hatchCasing)
+                .where('M', Predicates.blocks(SECMachines.block("secure_maceration_casing")))
+                .where('G', Predicates.blocks(SECMachines.block("steel_gearbox")))
+                .where('R', Predicates.blocks(SECMachines.block("titanium_gearbox")))
+                .where('P', Predicates.blocks(SECMachines.block("assembly_line_grating")))
                 .where('Y', Predicates.blocks(SECMachines.block("yellow_stripes_block_a")))
                 .where(' ', Predicates.any())
                 .build();
